@@ -6,8 +6,12 @@ import LightRays from "@/effects/LightRays";
 
 const title = "Product Design Leader";
 
+// Pause on the last frame (icons) before replaying, instead of an instant loop.
+const REPLAY_GAP_MS = 6500;
+
 const HeroSection = () => {
   const imageRef = useRef(null);
+  const mobileVideoRef = useRef(null);
 
   useEffect(() => {
     const image = imageRef.current;
@@ -28,6 +32,28 @@ const HeroSection = () => {
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseleave", reset);
+    };
+  }, []);
+
+  useEffect(() => {
+    const videos = [imageRef.current, mobileVideoRef.current].filter(Boolean);
+    if (videos.length === 0) return;
+
+    const timeouts = [];
+    const handleEnded = (e) => {
+      const video = e.target;
+      timeouts.push(
+        setTimeout(() => {
+          video.currentTime = 0;
+          video.play();
+        }, REPLAY_GAP_MS)
+      );
+    };
+
+    videos.forEach((video) => video.addEventListener("ended", handleEnded));
+    return () => {
+      videos.forEach((video) => video.removeEventListener("ended", handleEnded));
+      timeouts.forEach(clearTimeout);
     };
   }, []);
 
@@ -129,6 +155,7 @@ const HeroSection = () => {
         {/* RIGHT VIDEO (mobile/tablet fallback — desktop uses the full-bleed video above) */}
         <div className="flex justify-center lg:hidden order-first">
           <video
+            ref={mobileVideoRef}
             src={heroVideo}
             autoPlay
             muted
