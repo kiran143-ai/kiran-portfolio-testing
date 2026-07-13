@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import heroImage from "@/assets/designer-hero.png";
+import heroVideo from "@/assets/Hero.mp4";
 import LightRays from "@/effects/LightRays";
 
 
@@ -52,6 +53,24 @@ const HeroSection = () => {
       />
     </div>
 
+    {/* RIGHT HERO VIDEO (full-bleed, desktop) — blends into the dark background, no card/box */}
+    <div
+      className="hidden lg:block absolute inset-y-0 right-0 z-[1] w-[55%] pointer-events-none"
+      style={{
+        maskImage: "linear-gradient(to left, black 65%, transparent 100%)",
+        WebkitMaskImage: "linear-gradient(to left, black 65%, transparent 100%)",
+      }}
+    >
+      <video
+        ref={imageRef}
+        src={heroVideo}
+        autoPlay
+        muted
+        playsInline
+        className="w-full h-full object-cover"
+      />
+    </div>
+
     {/* HERO CONTENT */}
     <div className="relative z-10 container mx-auto px-6">
       <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -93,7 +112,7 @@ const HeroSection = () => {
 </p>
         </div>
 
-        {/* RIGHT IMAGE */}
+        {/* RIGHT IMAGE (original — commented out, kept for easy revert)
         <div className="flex justify-center lg:justify-end">
           <div className="relative">
             <img
@@ -104,6 +123,22 @@ const HeroSection = () => {
             />
             <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-transparent rounded-2xl -z-10 blur-xl" />
           </div>
+        </div>
+        */}
+
+        {/* RIGHT VIDEO (mobile/tablet fallback — desktop uses the full-bleed video above) */}
+        <div className="flex justify-center lg:hidden">
+          <video
+            src={heroVideo}
+            autoPlay
+            muted
+            playsInline
+            className="w-80 md:w-96 max-w-full object-cover"
+            style={{
+              maskImage: "radial-gradient(ellipse at center, black 30%, transparent 85%)",
+              WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 85%)",
+            }}
+          />
         </div>
 
       </div>
