@@ -153,14 +153,14 @@ const HeroSection = () => {
         */}
 
         {/* RIGHT VIDEO (mobile/tablet fallback — desktop uses the full-bleed video above) */}
-        <div className="flex justify-center lg:hidden order-first">
+        <div className="flex justify-center lg:hidden order-first w-full">
           <video
             ref={mobileVideoRef}
             src={heroVideo}
             autoPlay
             muted
             playsInline
-            className="w-64 sm:w-80 md:w-96 max-w-full object-cover"
+            className="h-[50vh] w-full object-cover"
             style={{
               maskImage: "radial-gradient(ellipse at center, black 30%, transparent 85%)",
               WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 85%)",
