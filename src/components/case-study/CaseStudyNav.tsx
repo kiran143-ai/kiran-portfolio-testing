@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import BackToTopButton from "./BackToTopButton";
 
 interface CaseStudyNavProps {
   prevStudy?: { slug: string; title: string };
@@ -8,7 +9,9 @@ interface CaseStudyNavProps {
 
 const CaseStudyNav = ({ prevStudy, nextStudy }: CaseStudyNavProps) => {
   return (
-    <section className="py-12 border-t border-border">
+    <>
+      <BackToTopButton />
+      <section className="py-12 border-t border-border">
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between">
           {prevStudy ? (
@@ -43,7 +46,8 @@ const CaseStudyNav = ({ prevStudy, nextStudy }: CaseStudyNavProps) => {
           )}
         </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 };
 

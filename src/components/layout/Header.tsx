@@ -12,6 +12,9 @@ const navLinks = [
   { name: "ABOUT", path: "/about" },
 ];
 
+const isLinkActive = (pathname: string, linkPath: string) =>
+  linkPath === "/" ? pathname === "/" : pathname === linkPath || pathname.startsWith(`${linkPath}/`);
+
 const Header = () => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -37,7 +40,7 @@ const Header = () => {
                 to={link.path}
                 className={cn(
                   "nav-link",
-                  location.pathname === link.path && "nav-link-active"
+                  isLinkActive(location.pathname, link.path) && "nav-link-active"
                 )}
               >
                 {link.name}
@@ -84,7 +87,7 @@ const Header = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
                     "nav-link text-base",
-                    location.pathname === link.path && "nav-link-active"
+                    isLinkActive(location.pathname, link.path) && "nav-link-active"
                   )}
                 >
                   {link.name}
