@@ -6,20 +6,26 @@ export const caseStudyList = [
     shortTitle: "Leading Insurance Company",
   },
   {
-    slug: "priority-waste-website",
+    slug: "kid-acts",
     number: "02",
+    title: "Kid Acts",
+    shortTitle: "KidActs",
+  },
+  {
+    slug: "priority-waste-website",
+    number: "03",
     title: "Priority Waste Website",
     shortTitle: "Priority Waste Website",
   },
   {
     slug: "saas-ux-solutions",
-    number: "03",
+    number: "04",
     title: "SaaS UX Solutions",
     shortTitle: "SaaS UX Solutions",
   },
   {
     slug: "dumpster-driver-tablet",
-    number: "04",
+    number: "05",
     title: "Dumpster Driver Tablet Application",
     shortTitle: "Driver Tablet App",
   },
@@ -31,15 +37,9 @@ export const caseStudyList = [
   // },
   {
     slug: "employee-self-service",
-    number: "05",
+    number: "06",
     title: "Employee Self Services",
     shortTitle: "Employee Self Services",
-  },
-  {
-    slug: "kid-acts",
-    number: "06",
-    title: "Kid Acts",
-    shortTitle: "KidActs",
   },
 ];
 

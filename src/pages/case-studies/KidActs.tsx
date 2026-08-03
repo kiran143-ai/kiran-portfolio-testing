@@ -3,12 +3,135 @@ import CaseStudyNav from "@/components/case-study/CaseStudyNav";
 import SectionHeading from "@/components/case-study/SectionHeading";
 import CheckItem from "@/components/case-study/CheckItem";
 import { getAdjacentStudies } from "@/lib/caseStudyData";
-import KidAct from "@/assets/KidActs.png";
-import KidAcResearch from "@/assets/KidAct_Research.png";
-import KidActVisuals from "@/assets/KidAct_Visuals.png";
+import { ArrowRight } from "lucide-react";
+import KidActsSignup from "@/assets/KidActs_ Sgnup.png";
+import KidActsCreateChores from "@/assets/KidActs_ Create Chores.png";
+import KidActsReviewChores from "@/assets/KidActs_ Review Chores.png";
+import KidActsRewards from "@/assets/KidActs_ Rewards.png";
+import KidActsEcoSystemFlow from "@/assets/KidActs_EcoSystemFlow.png";
+import KidActsCoinEconomy from "@/assets/KidActs_CoinEconomy.png";
+import KidActsKidModule from "@/assets/KidActs_KidModule.png";
 
+const goals = [
+  {
+    title: "Gamified Chores",
+    description: "Turn everyday household tasks into fun, mission-style chores kids actually want to complete.",
+  },
+  {
+    title: "Habit Building",
+    description: "Encourage consistency with daily missions, streaks, and reminders that build lasting responsibility.",
+  },
+  {
+    title: "Parent Dashboard",
+    description: "Give parents a single place to assign chores, track progress, and approve completions.",
+  },
+  {
+    title: "Kids Missions",
+    description: "Present chores as engaging missions with clear steps, rewards, and instant feedback.",
+  },
+  {
+    title: "Rewards Marketplace",
+    description: "Let kids redeem earned coins for family rewards and real-world experiences.",
+  },
+  {
+    title: "Reward Partner Portal",
+    description: "Connect local businesses to the ecosystem so partners can offer redeemable rewards.",
+  },
+];
 
+const ecosystemFlow = [
+  "Parent",
+  "Assigns Chores",
+  "Kid Completes Chores",
+  "Parent Approves",
+  "Coins Credited",
+  "Kid Unlocks Rewards",
+  "Parent Redeems",
+  "Partner Gains Customer",
+  "Everyone Benefits",
+];
 
+const coinEconomyRoles = [
+  {
+    step: "01",
+    role: "KidActs Platform",
+    description: "Defines the coin system, setting fair value guidelines for every chore category.",
+  },
+  {
+    step: "02",
+    role: "Parents",
+    description: "Assign coin values to chores, within recommended ranges based on age and difficulty.",
+  },
+  {
+    step: "03",
+    role: "Kids",
+    description: "Earn coins by completing chores and building daily habits.",
+  },
+  {
+    step: "04",
+    role: "Reward Partners",
+    description: "Define how many coins are needed to redeem their rewards and offers.",
+  },
+  {
+    step: "05",
+    role: "Parents",
+    description: "Redeem earned coins for rewards on behalf of their kids at partner stores.",
+  },
+];
+
+const parentModule = [
+  {
+    title: "Signup",
+    image: KidActsSignup,
+    description:
+      "Parents set up a family profile in three quick steps, then add each child with an avatar, age, and interests so chores and rewards feel personal from day one.",
+  },
+  {
+    title: "Create Chores",
+    image: KidActsCreateChores,
+    description:
+      "Assigning a chore takes seconds: pick a child, choose a category, and select a ready-made template or start from scratch. Parents set the coin value, difficulty, and due date, and decide if photo proof is required.",
+  },
+  {
+    title: "Review Chores",
+    image: KidActsReviewChores,
+    description:
+      "Every submission lands in one review queue with a proof photo and an AI confidence score to help parents judge quality at a glance. They can approve, add a bonus, request a retry, or send quick feedback in a tap.",
+  },
+  {
+    title: "Rewards",
+    image: KidActsRewards,
+    description:
+      "Parents manage family rewards and the partner marketplace together, approving redemption requests, generating redeemable codes, and tracking each child's progress toward their next reward.",
+  },
+];
+
+const kidModuleFeatures = [
+  { title: "Daily Missions", description: "Chores reframed as missions with clear steps, time estimates, and difficulty levels." },
+  { title: "Coin Wallet", description: "A running balance of earned coins, with history for every mission completed." },
+  { title: "Reward Progress", description: "Visual progress bars show exactly how many coins stand between a kid and their next reward." },
+  { title: "Rewards", description: "A kid-friendly shop to browse and redeem rewards using earned coins." },
+  { title: "Achievements", description: "Badges for milestones like early starts, streaks, and helping out consistently." },
+  { title: "Avatar", description: "A personalized profile that makes the experience feel like it belongs to them." },
+  { title: "Streaks", description: "Daily streak tracking that keeps kids coming back." },
+];
+
+const outcomes = [
+  { title: "Better Habit Building", description: "Daily missions and streaks turned one-off chores into consistent, lasting routines." },
+  { title: "Reduced Screen Time", description: "Kids traded passive screen time for active, real-world responsibilities to earn their rewards." },
+  { title: "Increased Family Engagement", description: "Shared progress and approvals gave parents and kids a reason to connect every day." },
+  { title: "Business Growth", description: "A steady stream of new, motivated customers walking into reward partner stores." },
+  { title: "Sustainable Reward Economy", description: "A coin system balanced across parents, kids, and partners keeps the ecosystem self-sustaining." },
+];
+
+const reflectionTags = [
+  "Systems Thinking",
+  "Service Design",
+  "Gamification",
+  "Marketplace Design",
+  "Cross-platform Experience",
+  "Behavioral Design",
+];
 
 const KidActs = () => {
   const { prev, next } = getAdjacentStudies("kid-acts");
@@ -20,269 +143,258 @@ const KidActs = () => {
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div>
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6">
-                Kid Acts
+              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-4">
+                KidActs
               </h1>
-              <div className="flex gap-6 text-sm text-muted-foreground">
+              <p className="text-lg md:text-xl text-muted-foreground font-medium mb-6">
+                Building Better Habits Through Gamified Family Engagement
+              </p>
+              <div className="flex flex-wrap gap-6 text-sm text-muted-foreground">
                 <span>3 months</span>
                 <span>B2C</span>
                 <span>US</span>
-                <span>Mobile App</span>
+                <span>iOS, Android &amp; Desktop Web</span>
               </div>
             </div>
             <p className="text-muted-foreground leading-relaxed">
-              KidActs app is for engaging kids with chores to build responsibility, self-reliance, teamwork, 
-              respect, strong work ethic, and time management skills. A gamified approach to teaching 
-              children life skills through interactive task management.
+              KidActs is a family engagement platform that helps parents build positive habits through
+              gamified chores, digital rewards, and a connected reward partner ecosystem.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Problem & Solution */}
+      {/* Problem Statement */}
       <section className="py-16 bg-secondary/30">
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12">
             <div>
-              <SectionHeading>Problem Statement</SectionHeading>
+              <SectionHeading>Parents Challenges</SectionHeading>
               <div className="space-y-4">
-                <CheckItem>Parents struggle to motivate kids to complete household chores</CheckItem>
-                <CheckItem>No engaging way to track and reward children's responsibilities</CheckItem>
-                <CheckItem>Existing apps lack age-appropriate gamification elements</CheckItem>
-                <CheckItem>Difficulty in teaching time management to younger children</CheckItem>
-                <CheckItem>No family-wide visibility into task completion and rewards</CheckItem>
+                <CheckItem>Excessive screen time</CheckItem>
+                <CheckItem>Lack of daily responsibility</CheckItem>
+                <CheckItem>Difficulty motivating children</CheckItem>
+                <CheckItem>Traditional reward systems are ineffective</CheckItem>
               </div>
             </div>
             <div>
-              <SectionHeading>Project Solution</SectionHeading>
-              <p className="text-muted-foreground mb-6">
-                We designed a fun, gamified mobile application that transforms chores into exciting 
-                missions for kids while giving parents full control and visibility.
-              </p>
+              <SectionHeading>Kids Challenges</SectionHeading>
               <div className="space-y-4">
-                <CheckItem>Engaging gamification with points, badges, and rewards</CheckItem>
-                <CheckItem>Age-appropriate UI with colorful and intuitive design</CheckItem>
-                <CheckItem>Parent dashboard for task assignment and progress tracking</CheckItem>
-                <CheckItem>Family leaderboards to encourage healthy competition</CheckItem>
+                <CheckItem>Chores feel boring</CheckItem>
+                <CheckItem>No motivation</CheckItem>
+                <CheckItem>Lack of engagement</CheckItem>
+                <CheckItem>Prefer games over responsibilities</CheckItem>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Features */}
+      {/* Goals */}
       <section className="py-16">
         <div className="container mx-auto px-6">
-          <SectionHeading>Key Features</SectionHeading>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            <div className="bg-card rounded-xl p-6">
-              <h4 className="font-semibold text-foreground mb-2">Task Missions</h4>
-              <p className="text-sm text-muted-foreground">Transform chores into exciting missions with fun descriptions</p>
-            </div>
-            <div className="bg-card rounded-xl p-6">
-              <h4 className="font-semibold text-foreground mb-2">Rewards System</h4>
-              <p className="text-sm text-muted-foreground">Earn points and redeem for real-world rewards</p>
-            </div>
-            <div className="bg-card rounded-xl p-6">
-              <h4 className="font-semibold text-foreground mb-2">Achievement Badges</h4>
-              <p className="text-sm text-muted-foreground">Collect badges for completing task streaks</p>
-            </div>
-            <div className="bg-card rounded-xl p-6">
-              <h4 className="font-semibold text-foreground mb-2">Family Dashboard</h4>
-              <p className="text-sm text-muted-foreground">Parents can manage and monitor all activities</p>
-            </div>
-            <div className="bg-card rounded-xl p-6">
-              <h4 className="font-semibold text-foreground mb-2">Progress Tracking</h4>
-              <p className="text-sm text-muted-foreground">Visual progress bars and completion stats</p>
-            </div>
-            <div className="bg-card rounded-xl p-6">
-              <h4 className="font-semibold text-foreground mb-2">Reminder System</h4>
-              <p className="text-sm text-muted-foreground">Gentle notifications to keep kids on track</p>
-            </div>
+          <SectionHeading>Goals</SectionHeading>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {goals.map((goal) => (
+              <div key={goal.title} className="bg-card rounded-xl p-6">
+                <h4 className="font-semibold text-foreground mb-2">{goal.title}</h4>
+                <p className="text-sm text-muted-foreground">{goal.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Research */}
+      {/* User Personas */}
       <section className="py-16 bg-secondary/30">
         <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <SectionHeading>Research Findings</SectionHeading>
-              <p className="text-muted-foreground mb-6">
-                We conducted research with 20 families to understand pain points and opportunities 
-                in children's task management and reward systems.
+          <SectionHeading>User Personas</SectionHeading>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-card rounded-xl p-8">
+              <p className="text-muted-foreground italic mb-6">
+                "I need to teach my children how to be responsible in life. Sometimes assigning tasks are
+                a big deal. Good to have a mobile app to assign and engage my kid."
               </p>
-              <div className="space-y-4">
-                <CheckItem>85% of parents struggle with consistent chore completion</CheckItem>
-                <CheckItem>Children respond positively to game-like experiences</CheckItem>
-                <CheckItem>Immediate visual feedback increases engagement</CheckItem>
-                <CheckItem>Family involvement boosts task completion rates</CheckItem>
+              <h4 className="font-semibold text-foreground text-lg mb-1">Naresh</h4>
+              <p className="text-sm text-muted-foreground mb-6">
+                39 &middot; IT Professional &middot; London, UK
+              </p>
+              <div className="grid sm:grid-cols-2 gap-6">
+                <div>
+                  <h5 className="text-sm font-semibold text-foreground mb-2">Goals</h5>
+                  <ul className="space-y-1 text-sm text-muted-foreground">
+                    <li>Engage kids with household work</li>
+                    <li>Teach responsibility early in life</li>
+                    <li>Keep his son more active</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 className="text-sm font-semibold text-foreground mb-2">Frustrations</h5>
+                  <ul className="space-y-1 text-sm text-muted-foreground">
+                    <li>Choosing chores suited to his kid's age</li>
+                    <li>Kids losing steam mid-task</li>
+                  </ul>
+                </div>
               </div>
             </div>
-            <img src={KidAcResearch} alt="KidActs App" className="rounded-xl shadow-lg" />
+
+            <div className="bg-card rounded-xl p-8">
+              <p className="text-muted-foreground italic mb-6">
+                "I like doing household chores but it should not be like punishment. I will be happy if I
+                get rewards and reorganization of work."
+              </p>
+              <h4 className="font-semibold text-foreground text-lg mb-1">Ayush</h4>
+              <p className="text-sm text-muted-foreground mb-6">
+                8 &middot; Student, Primary Four &middot; New Jersey, USA
+              </p>
+              <div className="grid sm:grid-cols-2 gap-6">
+                <div>
+                  <h5 className="text-sm font-semibold text-foreground mb-2">Goals</h5>
+                  <ul className="space-y-1 text-sm text-muted-foreground">
+                    <li>Feed and care for his pet</li>
+                    <li>Feel motivated and self-reliant</li>
+                    <li>Do household work with friends</li>
+                  </ul>
+                </div>
+                <div>
+                  <h5 className="text-sm font-semibold text-foreground mb-2">Frustrations</h5>
+                  <ul className="space-y-1 text-sm text-muted-foreground">
+                    <li>Chores feel like punishment</li>
+                    <li>Little joy without company or supervision</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Design Approach */}
+      {/* Complete Ecosystem */}
       <section className="py-16">
         <div className="container mx-auto px-6">
-          <SectionHeading>Design Approach</SectionHeading>
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <div>
-              <h4 className="font-semibold text-foreground mb-4">Child-Friendly UI</h4>
-              <p className="text-muted-foreground">
-                Large touch targets, bright colors, fun animations, and simple navigation designed 
-                for children ages 5-12 to use independently.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-foreground mb-4">Parent Control</h4>
-              <p className="text-muted-foreground">
-                Comprehensive dashboard with task templates, reward management, and detailed 
-                progress reports for parents.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-card rounded-xl p-8">
-            <h4 className="font-semibold text-foreground mb-6">User Flow: Completing a Chore</h4>
-            <ol className="space-y-4 text-muted-foreground">
-              <li className="flex gap-4">
-                <span className="text-primary font-semibold">1.</span>
-                <span>Child opens app and sees their assigned missions for the day</span>
-              </li>
-              <li className="flex gap-4">
-                <span className="text-primary font-semibold">2.</span>
-                <span>Selects a mission and reads the fun task description</span>
-              </li>
-              <li className="flex gap-4">
-                <span className="text-primary font-semibold">3.</span>
-                <span>Completes the chore and takes a photo as proof</span>
-              </li>
-              <li className="flex gap-4">
-                <span className="text-primary font-semibold">4.</span>
-                <span>Parent reviews and approves the completed task</span>
-              </li>
-              <li className="flex gap-4">
-                <span className="text-primary font-semibold">5.</span>
-                <span>Child earns points and celebrates with fun animations</span>
-              </li>
-            </ol>
+          <SectionHeading>Complete Ecosystem</SectionHeading>
+          <p className="text-muted-foreground mb-8 max-w-3xl">
+            One sustainable loop connects three participants: parents get peace of mind, kids build good
+            habits, and reward partners gain new customers.
+          </p>
+          <img src={KidActsEcoSystemFlow} alt="KidActs Complete Ecosystem Flow" className="rounded-xl shadow-lg mb-10" />
+          <div className="flex flex-wrap items-center gap-3">
+            {ecosystemFlow.map((step, index) => (
+              <div key={step} className="flex items-center gap-3">
+                <span className="bg-card rounded-full px-4 py-2 text-sm text-foreground">{step}</span>
+                {index < ecosystemFlow.length - 1 && (
+                  <ArrowRight size={16} className="text-primary flex-shrink-0" />
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Visual Designs */}
+      {/* Coin Economy */}
       <section className="py-16 bg-secondary/30">
-        <div className="container mx-auto px-6 text-center">
-          <SectionHeading> Behind The Story </SectionHeading>
-          <div className="flex justify-center gap-8 flex-wrap">
-                      <img src={KidAct} alt="KidActs App" className="rounded-xl shadow-lg" />
-
+        <div className="container mx-auto px-6">
+          <SectionHeading>Coin Economy</SectionHeading>
+          <p className="text-muted-foreground mb-8 max-w-3xl">
+            One coin economy keeps every participant aligned. The platform sets the rules, parents and
+            kids drive daily activity, and reward partners define what that activity is worth.
+          </p>
+          <img src={KidActsCoinEconomy} alt="KidActs Coin Economy" className="rounded-xl shadow-lg mb-10" />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            {coinEconomyRoles.map((item) => (
+              <div key={item.step} className="bg-card rounded-xl p-6">
+                <span className="text-primary font-semibold text-sm">{item.step}</span>
+                <h4 className="font-semibold text-foreground mt-2 mb-2">{item.role}</h4>
+                <p className="text-sm text-muted-foreground">{item.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-
-<section className="py-16">
-  <div className="container mx-auto px-6">
-    <SectionHeading>Usability Study on Early Concept Designs
-</SectionHeading>
-
-    {/* Design Principles */}
-    
-
-    {/* Usability Study */}
-    <div className="bg-card rounded-xl p-8 mb-12">
-    
-
-      <p className="text-muted-foreground mb-8">
-        This usability study was conducted on early concept designs to validate
-        task flows and understand how parents and kids interact with the
-        application. The product was a conceptual prototype and not a fully
-        functional application.
-      </p>
-
-      <div className="grid md:grid-cols-2 gap-8">
-        {/* Parent Tasks */}
-        <div>
-          <h5 className="font-semibold text-foreground mb-4">Parent Tasks</h5>
-          <ul className="space-y-3 text-muted-foreground">
-            <li>• Register and add family members</li>
-            <li>• Assign chores after adding the family</li>
-            <li>• Observe insights and status on the home page</li>
-            <li>• Approve completed chores submitted by kids</li>
-            <li>• Approve or manage rewards claimed by kids</li>
-          </ul>
-        </div>
-
-        {/* Kid Tasks */}
-        <div>
-          <h5 className="font-semibold text-foreground mb-4">Kid Tasks</h5>
-          <ul className="space-y-3 text-muted-foreground">
-            <li>• View chores assigned by parents</li>
-            <li>• Complete chores and upload proof</li>
-            <li>• Claim rewards after task completion</li>
-            <li>• View notifications and updates</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    {/* Follow-up & Observation */}
-    <div className="bg-secondary/30 rounded-xl p-8 mb-12">
-      <h4 className="font-semibold text-foreground mb-6">
-        Follow-up & Observations
-      </h4>
-
-      <ul className="space-y-4 text-muted-foreground">
-        <li>
-          • Evaluated whether users found the tasks easy or difficult and noted
-          areas for improvement
-        </li>
-        <li>
-          • Assessed navigation clarity and overall user-friendliness
-        </li>
-        <li>
-          • Observed time spent on each task to identify friction points
-        </li>
-      </ul>
-    </div>
-
-    
-  </div>
-</section>
-
- <section className="py-16 bg-secondary/30">
-        <div className="container mx-auto px-6 text-center">
-          <SectionHeading> Usability Improvements: From Early Concepts to Final Visual Design </SectionHeading>
-          <div className="flex justify-center gap-8 flex-wrap">
-                      <img src={KidActVisuals} alt="KidActs App" className="rounded-xl shadow-lg" />
-
-          </div>
-        </div>
-      </section>
-
-
-      {/* Business Impact */}
+      {/* Parent Module */}
       <section className="py-16">
         <div className="container mx-auto px-6">
-          <SectionHeading>The Business Impact</SectionHeading>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-card rounded-xl p-6">
-              <CheckItem>75% increase in chore completion rates in test families</CheckItem>
-            </div>
-            <div className="bg-card rounded-xl p-6">
-              <CheckItem>High engagement with average 4.5 daily app opens per child</CheckItem>
-            </div>
-            <div className="bg-card rounded-xl p-6">
-              <CheckItem>Parents reported reduced conflict around household responsibilities</CheckItem>
-            </div>
-            <div className="bg-card rounded-xl p-6">
-              <CheckItem>Positive feedback on teaching time management skills</CheckItem>
-            </div>
+          <SectionHeading>Parent Module</SectionHeading>
+          <div className="space-y-16 mt-4">
+            {parentModule.map((item) => (
+              <div key={item.title}>
+                <h4 className="font-display text-xl md:text-2xl font-semibold text-foreground mb-4">
+                  {item.title}
+                </h4>
+                <img
+                  src={item.image}
+                  alt={`KidActs Parent Module - ${item.title}`}
+                  className="rounded-xl shadow-lg mb-6 w-full"
+                />
+                <p className="text-muted-foreground leading-relaxed max-w-3xl">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Kid Module */}
+      <section className="py-16 bg-secondary/30">
+        <div className="container mx-auto px-6">
+          <SectionHeading>Kid Module</SectionHeading>
+          <p className="text-muted-foreground mb-8 max-w-3xl">
+            The kid-facing experience turns responsibility into a game, with missions, coins, and streaks
+            that give children a reason to come back every day.
+          </p>
+          <img src={KidActsKidModule} alt="KidActs Kid Module Screens" className="rounded-xl shadow-lg mb-10" />
+          <div className="flex flex-wrap justify-center gap-6">
+            {kidModuleFeatures.map((feature) => (
+              <div
+                key={feature.title}
+                className="bg-card rounded-xl p-6 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]"
+              >
+                <h4 className="font-semibold text-foreground mb-2">{feature.title}</h4>
+                <p className="text-sm text-muted-foreground">{feature.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Outcomes */}
+      <section className="py-16">
+        <div className="container mx-auto px-6">
+          <SectionHeading>Outcomes</SectionHeading>
+          <div className="flex flex-wrap justify-center gap-6">
+            {outcomes.map((outcome) => (
+              <div
+                key={outcome.title}
+                className="bg-card rounded-xl p-6 w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+              >
+                <h4 className="font-semibold text-foreground mb-2">{outcome.title}</h4>
+                <p className="text-sm text-muted-foreground">{outcome.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Reflection */}
+      <section className="py-16 bg-secondary/30">
+        <div className="container mx-auto px-6">
+          <SectionHeading>Reflection</SectionHeading>
+          <p className="text-muted-foreground leading-relaxed max-w-3xl mb-8">
+            KidActs pushed me to design beyond a single app into a living ecosystem where parents, kids,
+            and local reward partners all have a stake in the outcome. The real challenge was aligning
+            incentives for every participant so the system stays motivating long after the novelty of
+            gamification wears off, while keeping it playful for kids, trustworthy for parents, and
+            commercially viable for partners.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            {reflectionTags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-border px-4 py-2 text-sm text-muted-foreground"
+              >
+                {tag}
+              </span>
+            ))}
           </div>
         </div>
       </section>
