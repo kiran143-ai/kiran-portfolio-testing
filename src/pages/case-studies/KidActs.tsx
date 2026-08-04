@@ -2,6 +2,7 @@ import Layout from "@/components/layout/Layout";
 import CaseStudyNav from "@/components/case-study/CaseStudyNav";
 import SectionHeading from "@/components/case-study/SectionHeading";
 import CheckItem from "@/components/case-study/CheckItem";
+import PartnerModuleCarousel from "@/components/case-study/PartnerModuleCarousel";
 import { getAdjacentStudies } from "@/lib/caseStudyData";
 import { ArrowRight } from "lucide-react";
 import KidActsSignup from "@/assets/KidActs_ Sgnup.png";
@@ -11,6 +12,13 @@ import KidActsRewards from "@/assets/KidActs_ Rewards.png";
 import KidActsEcoSystemFlow from "@/assets/KidActs_EcoSystemFlow.png";
 import KidActsCoinEconomy from "@/assets/KidActs_CoinEconomy.png";
 import KidActsKidModule from "@/assets/KidActs_KidModule.png";
+import PartnerDashboard from "@/assets/1. Partner_Module.png";
+import PartnerRewards from "@/assets/2.Partner_Module.png";
+import PartnerCreateReward from "@/assets/3. Partner_Module.png";
+import PartnerRedemptionCenter from "@/assets/4. Partner_Module.png";
+import PartnerAnalytics from "@/assets/5.Partner_Module.png";
+import PartnerMarketplacePreview from "@/assets/6.Partner_Module.png";
+import KidActsAudienceFavorite from "@/assets/Aud_fav_app.png";
 
 const goals = [
   {
@@ -114,6 +122,39 @@ const kidModuleFeatures = [
   { title: "Achievements", description: "Badges for milestones like early starts, streaks, and helping out consistently." },
   { title: "Avatar", description: "A personalized profile that makes the experience feel like it belongs to them." },
   { title: "Streaks", description: "Daily streak tracking that keeps kids coming back." },
+];
+
+const partnerModuleSlides = [
+  {
+    title: "Business Dashboard",
+    description: "A real-time view of reward views, claims, redemptions, and revenue at a glance.",
+    image: PartnerDashboard,
+  },
+  {
+    title: "Reward Management",
+    description: "Create, edit, and track every family-facing reward from one place.",
+    image: PartnerRewards,
+  },
+  {
+    title: "Create Reward Wizard",
+    description: "A guided, step-by-step flow to publish a new reward in minutes.",
+    image: PartnerCreateReward,
+  },
+  {
+    title: "Redemption Center",
+    description: "Approve or reject redemption requests with a QR code for in-store verification.",
+    image: PartnerRedemptionCenter,
+  },
+  {
+    title: "Campaign Analytics",
+    description: "Performance trends, top rewards, and AI-backed insights to guide the next offer.",
+    image: PartnerAnalytics,
+  },
+  {
+    title: "Marketplace Preview",
+    description: "See exactly how a reward appears to parents and kids before it goes live.",
+    image: PartnerMarketplacePreview,
+  },
 ];
 
 const outcomes = [
@@ -354,6 +395,34 @@ const KidActs = () => {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Partner Module */}
+      <section className="py-16">
+        <div className="container mx-auto px-6">
+          <SectionHeading>Partner Module</SectionHeading>
+          <p className="text-muted-foreground mb-8 max-w-3xl">
+            A dedicated web dashboard closes the loop for reward partners, giving local businesses the
+            tools to publish rewards, track redemptions, and turn KidActs families into customers.
+          </p>
+          <PartnerModuleCarousel slides={partnerModuleSlides} />
+        </div>
+      </section>
+
+      {/* Recognition */}
+      <section className="py-16 bg-secondary/30">
+        <div className="container mx-auto px-6">
+          <SectionHeading>Recognition</SectionHeading>
+          <p className="text-muted-foreground mb-8 max-w-3xl">
+            KidActs was voted Audience Favorite App in Dallas at the ITServe Alliance summit, an early
+            signal that the ecosystem was resonating with real families and business partners.
+          </p>
+          <img
+            src={KidActsAudienceFavorite}
+            alt="KidActs voted Audience Favorite App in Dallas at ITServe Alliance"
+            className="rounded-xl shadow-lg"
+          />
         </div>
       </section>
 
